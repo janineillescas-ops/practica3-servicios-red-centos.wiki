@@ -1,56 +1,62 @@
-# Implementación 3 - Sincronización Horaria (NTP) entre Host Windows y CentOS
+# Implementación 1 - Servidor FTP con Usuario Restringido (Sin Shell)
 
 ## 01 Arquitectura y Requisitos
-* **Servicio:** Servidor de tiempo NTP (`chronyd` / `chrony-4.9-1.el10.x86_64`).
-* **Puerto / Protocolo:** `123 / UDP`.
-* **Topología:** Servidor CentOS Stream (`192.168.0.125`) en red Bridge sincronizando el reloj del equipo anfitrión Windows.
+* **Servicio:** Servidor de almacenamiento y transferencia de archivos FTP (`vsftpd-3.0.5-13.el10.x86_64`).
+* **Puerto / Protocolo:** `21 / TCP` (Control) y rango de puertos pasivos.
+* **Usuario restringido:** `ftp_estudiante` con shell nulo `/sbin/nologin` para impedir acceso interactivo a la consola.
+* **Cliente de conexión:** MobaXterm desde Windows Anfitrión hacia CentOS Stream (`192.168.0.125`) en red Bridge.
 
 ## 02 Despliegue y Configuración
-### Configuración del servidor NTP en CentOS
+### Instalación y configuración de vsftpd
 ```bash
-sudo dnf install -y chrony
-sudo systemctl enable --now chronyd
+sudo dnf install -y vsftpd
+sudo systemctl enable --now vsftpd
 ```
-En `/etc/chrony.conf` se habilitaron las consultas desde la red local y el estrato local:
+Edición de `/etc/vsftpd/vsftpd.conf` para restringir usuarios locales enjaulados (*chroot*) y habilitar el entorno de transferencia:
 ```ini
-allow 192.168.0.0/16
-local stratum 10
-```
-```bash
-sudo systemctl restart chronyd
+anonymous_enable=NO
+local_enable=YES
+write_enable=YES
+chroot_local_user=YES
+allow_writeable_chroot=YES
+pam_service_name=vsftpd
 ```
 
-(AQUÍ ARRASTRA TUS 3 CAPTURAS DE CENTOS NTP: 1) dnf install chrony, 2) nano /etc/chrony.conf, 3) systemctl restart chronyd e ip a)
-<img width="813" height="520" alt="WhatsApp Image 2026-11-15 at 5 08 32 PM" src="https://github.com/user-attachments/assets/49f4f06f-14c3-4485-82ff-7693fb966aa2" />
-<img width="673" height="140" alt="WhatsApp Image 2026-11-15 at 5 09 26 PM" src="https://github.com/user-attachments/assets/9aa2b022-8b98-4118-b6b9-efdea9a41f52" />
-<img width="811" height="767" alt="WhatsApp Image 2026-11-15 at 5 12 28 PM" src="https://github.com/user-attachments/assets/d79fc805-69b5-4dc7-8aaf-08b55cce21c5" />
+### Creación de usuario sin shell
+```bash
+sudo useradd -s /sbin/nologin ftp_estudiante
+sudo passwd ftp_estudiante
+```
+
+(AQUÍ ARRASTRA TUS 2 CAPTURAS DE FTP EN CENTOS: 1) dnf install vsftpd, 2) nano /etc/vsftpd/vsftpd.conf)
+<img width="822" height="773" alt="WhatsApp Image 2026-11-15 at 1 44 52 PM (1)" src="https://github.com/user-attachments/assets/fde32ba2-f55b-42c2-97a1-c179fbe8089d" />
+<img width="817" height="697" alt="WhatsApp Image 2026-11-15 at 1 44 52 PM" src="https://github.com/user-attachments/assets/aa7dc27e-8802-4dd3-9b1e-df3e3bc53bfb" />
 ## 03 Aseguramiento Seguridad SELinux/Firewall
 ```bash
-# Permitir consultas NTP (UDP 123) en Firewalld
-sudo firewall-cmd --permanent --add-service=ntp
+# Regla de cortafuegos para FTP
+sudo firewall-cmd --permanent --add-service=ftp
 sudo firewall-cmd --reload
+
+# Política SELinux para permitir acceso de lectura/escritura en directorios locales
+sudo setsebool -P ftpd_full_access on
 ```
 
+(AQUÍ ARRASTRA TU CAPTURA 3 DE FTP: firewall-cmd, setsebool y useradd ftp_estudiante)
+<img width="721" height="310" alt="WhatsApp Image 2026-11-15 at 1 46 56 PM" src="https://github.com/user-attachments/assets/f24155d0-d410-493e-8c77-749eacc7109e" />
 ## 04 Pruebas de Aceptación y Troubleshooting
-### Desconfiguración intencional y validación de sincronización
-1. En Windows se desactivó la hora automática y se alteró manualmente la fecha/hora (`14:03` — `12 de agosto de 2026`).
-2. Desde CMD como Administrador en Windows se sincronizó contra `192.168.0.125`:
-```cmd
-sc config w32time start= auto
-net start w32time
-w32tm /config /manualpeerlist:"192.168.0.125" /syncfromflags:manual /reliable:yes /update
-w32tm /resync /force
-w32tm /query /status
-```
-3. Se verificó `Origen: 192.168.0.125` y la corrección automática del reloj de Windows (`17:19` — `15/11/2026`).
+### Conexión mediante MobaXterm
+* **Validación de transferencia:** Se estableció sesión FTP en modo pasivo desde MobaXterm (`192.168.0.125:21`) con `ftp_estudiante`, confirmando el acceso (`227 Entering Passive Mode`) y transferencia de archivos.
+* **Validación de bloqueo de consola:** Al intentar iniciar sesión por terminal con `ftp_estudiante`, el sistema denegó el acceso (`This account is currently not available`).
 
-(AQUÍ ARRASTRA TUS 3 CAPTURAS DE WINDOWS NTP: 4) Fecha y hora alterada 14:03, 5) Ventana Ejecutar cmd, 6) CMD con w32tm /query /status y reloj corregido)
-<img width="1600" height="671" alt="WhatsApp Image 2026-11-15 at 5 24 17 PM" src="https://github.com/user-attachments/assets/095851a1-a39a-478c-9ef7-64490aa1ac2e" />
-<img width="447" height="245" alt="WhatsApp Image 2026-11-15 at 5 50 14 PM" src="https://github.com/user-attachments/assets/28b0e5f7-871f-4f40-ab11-6f609d2b2efe" />
-<img width="1423" height="536" alt="WhatsApp Image 2026-11-15 at 5 50 15 PM" src="https://github.com/user-attachments/assets/5d09d681-3649-4e33-80f0-2884f81ea9a1" />
-
+(AQUÍ ARRASTRA TUS 2 CAPTURAS DE MOBAXTERM FTP: 4) Configuración sesión FTP, 5) Conexión FTP exitosa en modo pasivo)
+<img width="1131" height="737" alt="WhatsApp Image 2026-11-15 at 1 59 02 PM" src="https://github.com/user-attachments/assets/d21480f2-65a9-4450-998d-6db94371098e" />
+<img width="880" height="865" alt="WhatsApp Image 2026-11-15 at 1 59 42 PM" src="https://github.com/user-attachments/assets/9cc91296-6331-46bc-8f00-00a217679225" />
+<img width="822" height="667" alt="WhatsApp Image 2026-11-15 at 2 18 04 PM" src="https://github.com/user-attachments/assets/4a7a0879-caf1-4e6d-a8ff-c99f6cb78bd8" />
+<img width="797" height="631" alt="WhatsApp Image 2026-11-15 at 2 21 54 PM" src="https://github.com/user-attachments/assets/9b9330c9-6706-41a7-a3b8-fd24a7f71951" />
 | Incidente / Problema Común | Causa Raíz | Solución Documentada |
 | :--- | :--- | :--- |
-| `Error de sistema 1058` al iniciar `w32time` en Windows. | El servicio Hora de Windows deshabilitado en el sistema anfitrión. | Ejecutar `sc config w32time start= auto` y luego `net start w32time`. |
-| Windows indica que no tiene información de hora disponible. | Puerto `123/UDP` bloqueado en CentOS o falta de directiva `allow` en `/etc/chrony.conf`. | Configurar `allow 192.168.0.0/16`, reiniciar `chronyd` y abrir `--add-service=ntp`. |
+| `500 OOPS: vsftpd: refusing to run with writable root inside chroot()` | Protección de `vsftpd` ante directorios raíz enjaulados con permisos de escritura. | Incluir `allow_writeable_chroot=YES` en `/etc/vsftpd/vsftpd.conf` y reiniciar `vsftpd`. |
+| Denegación al listar o subir archivos tras autenticar. | Restricción del booleano de SELinux para el demonio `ftpd_t`. | Ejecutar `sudo setsebool -P ftpd_full_access on`. |
+
+
 
