@@ -10,8 +10,6 @@
 sudo systemctl enable --now sshd
 sudo systemctl status sshd
 
-sudo firewall-cmd --permanent --add-service=ssh
-sudo firewall-cmd --reload
 
 <img width="673" height="140" alt="WhatsApp Image 2026-11-15 at 5 09 26 PM" src="https://github.com/user-attachments/assets/632dca42-a707-487f-8e23-33077bcc75bd" />
 <img width="811" height="767" alt="WhatsApp Image 2026-11-15 at 5 12 28 PM" src="https://github.com/user-attachments/assets/7300f731-3c03-494c-ae3d-6cd7d5f11b48" />
