@@ -3,7 +3,7 @@
 ## 01 Arquitectura y Requisitos
 * **Servicio:** Servidor OpenSSH (`sshd`).
 * **Puerto / Protocolo:** `22 / TCP`.
-* **Cliente:** MobaXterm desde Windows Anfitrión hacia CentOS Stream (`192.168.0.125`) en red Bridge[cite: 14, 15].
+* **Cliente:** MobaXterm desde Windows Anfitrión hacia CentOS Stream (`192.168.0.125`) en red Bridge.
 
 ## 02 Despliegue y Configuración
 ```bash
