@@ -9,9 +9,20 @@
 ```bash
 sudo systemctl enable --now sshd
 sudo systemctl status sshd
-<img width="673" height="140" alt="WhatsApp Image 2026-11-15 at 5 09 26 PM" src="https://github.com/user-attachments/assets/14633462-44e1-4da4-9220-29dcc557d20b" />
-<img width="811" height="767" alt="WhatsApp Image 2026-11-15 at 5 12 28 PM" src="https://github.com/user-attachments/assets/d9c2fdea-5508-4751-bb0c-daa93412a8eb" />
-<img width="760" height="260" alt="WhatsApp Image 2026-11-15 at 5 21 44 PM" src="https://github.com/user-attachments/assets/d12e846d-df32-4480-ab57-72e11c308a5d" />
-<img width="1600" height="671" alt="WhatsApp Image 2026-11-15 at 5 24 17 PM" src="https://github.com/user-attachments/assets/c7bffb1d-d403-43a6-ba40-340f289ec003" />
-<img width="447" height="245" alt="WhatsApp Image 2026-11-15 at 5 50 14 PM" src="https://github.com/user-attachments/assets/69c4669e-4e2e-4481-bfa8-6a820cfda44f" />
-<img width="1423" height="536" alt="WhatsApp Image 2026-11-15 at 5 50 15 PM" src="https://github.com/user-attachments/assets/96f1bbaf-28c1-4575-9827-ae049db24540" />
+```
+
+## 03 Aseguramiento Seguridad SELinux/Firewall
+```bash
+sudo firewall-cmd --permanent --add-service=ssh
+sudo firewall-cmd --reload
+```
+* **Control de acceso por cuenta:** Las cuentas destinadas exclusivamente a FTP (`ftp_estudiante`) utilizan `/sbin/nologin`, bloqueando cualquier inicio de sesión interactivo por SSH.
+
+## 04 Pruebas de Aceptación y Troubleshooting
+* **Caso de Prueba (QA):** Intento de acceso por SSH desde MobaXterm con `ftp_estudiante` hacia `192.168.0.125:22`, resultando en rechazo inmediato (`This account is currently not available`).
+
+(AQUÍ ARRASTRA TUS 2 CAPTURAS DE SSH)
+
+| Incidente / Problema Común | Causa Raíz | Solución Documentada |
+| :--- | :--- | :--- |
+| Sin conectividad SSH entre Windows y la VM CentOS. | Adaptador de red en VirtualBox configurado como NAT en vez de Puente (Bridge) o puerto 22 cerrado. | Configurar red en modo **Bridge** en VirtualBox y permitir `--add-service=ssh` en `firewalld`. |
