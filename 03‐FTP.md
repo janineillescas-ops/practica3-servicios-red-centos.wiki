@@ -31,6 +31,7 @@ sudo passwd ftp_estudiante
 
 <img width="822" height="773" alt="WhatsApp Image 2026-11-15 at 1 44 52 PM (1)" src="https://github.com/user-attachments/assets/d3fbe78b-3c78-409e-8e82-4d5bb7a92c1f" />
 <img width="817" height="697" alt="WhatsApp Image 2026-11-15 at 1 44 52 PM" src="https://github.com/user-attachments/assets/ec5932f8-02ad-48db-a224-b915f6c3357d" />
+
 ## 03 Aseguramiento Seguridad SELinux/Firewall
 ```bash
 # Regla de cortafuegos para FTP
