@@ -14,10 +14,10 @@ Documentar el despliegue, el aseguramiento (Firewalld y SELinux) y la validació
 ## Índice de servicios
 | Implementación | Servicio | Puerto | Página |
 | :--- | :--- | :--- | :--- |
-| 1 | FTP (`vsftpd`) con usuario sin shell | 21/TCP + pasivo | [03-FTP](03-FTP) |
-| 2 | HTTP (`httpd`) con página personalizada | 80/TCP | [04-HTTP](04-HTTP) |
-| 3 | NTP (`chronyd`) con Windows como cliente | 123/UDP | [02-NTP](02-NTP) |
-| 4 | SSH (`sshd`) y control de acceso | 22/TCP | [01-SSH](01-SSH) |
+| 1 | FTP (`vsftpd`) con usuario sin shell | 21/TCP + pasivo | [03-FTP](https://github.com/janineillescas-ops/practica3-servicios-red-centos/wiki/03%E2%80%90FTP) |
+| 2 | HTTP (`httpd`) con página personalizada | 80/TCP | [04-HTTP](https://github.com/janineillescas-ops/practica3-servicios-red-centos/wiki/04%E2%80%90HTTP) |
+| 3 | NTP (`chronyd`) con Windows como cliente | 123/UDP | [02-NTP](https://github.com/janineillescas-ops/practica3-servicios-red-centos/wiki/02%E2%80%90NTP) |
+| 4 | SSH (`sshd`) y control de acceso | 22/TCP | [01-SSH](https://github.com/janineillescas-ops/practica3-servicios-red-centos/wiki/01%E2%80%90SSH) |
  
 ---
  
