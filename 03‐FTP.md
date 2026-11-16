@@ -28,7 +28,6 @@ sudo useradd -s /sbin/nologin ftp_estudiante
 sudo passwd ftp_estudiante
 ```
 
-(AQUÍ ARRASTRA TUS 2 CAPTURAS DE FTP EN CENTOS: 1) dnf install vsftpd, 2) nano /etc/vsftpd/vsftpd.conf)
 <img width="822" height="773" alt="WhatsApp Image 2026-11-15 at 1 44 52 PM (1)" src="https://github.com/user-attachments/assets/fde32ba2-f55b-42c2-97a1-c179fbe8089d" />
 <img width="817" height="697" alt="WhatsApp Image 2026-11-15 at 1 44 52 PM" src="https://github.com/user-attachments/assets/aa7dc27e-8802-4dd3-9b1e-df3e3bc53bfb" />
 ## 03 Aseguramiento Seguridad SELinux/Firewall
@@ -41,14 +40,12 @@ sudo firewall-cmd --reload
 sudo setsebool -P ftpd_full_access on
 ```
 
-(AQUÍ ARRASTRA TU CAPTURA 3 DE FTP: firewall-cmd, setsebool y useradd ftp_estudiante)
 <img width="721" height="310" alt="WhatsApp Image 2026-11-15 at 1 46 56 PM" src="https://github.com/user-attachments/assets/f24155d0-d410-493e-8c77-749eacc7109e" />
 ## 04 Pruebas de Aceptación y Troubleshooting
 ### Conexión mediante MobaXterm
 * **Validación de transferencia:** Se estableció sesión FTP en modo pasivo desde MobaXterm (`192.168.0.125:21`) con `ftp_estudiante`, confirmando el acceso (`227 Entering Passive Mode`) y transferencia de archivos.
 * **Validación de bloqueo de consola:** Al intentar iniciar sesión por terminal con `ftp_estudiante`, el sistema denegó el acceso (`This account is currently not available`).
 
-(AQUÍ ARRASTRA TUS 2 CAPTURAS DE MOBAXTERM FTP: 4) Configuración sesión FTP, 5) Conexión FTP exitosa en modo pasivo)
 <img width="1131" height="737" alt="WhatsApp Image 2026-11-15 at 1 59 02 PM" src="https://github.com/user-attachments/assets/d21480f2-65a9-4450-998d-6db94371098e" />
 <img width="880" height="865" alt="WhatsApp Image 2026-11-15 at 1 59 42 PM" src="https://github.com/user-attachments/assets/9cc91296-6331-46bc-8f00-00a217679225" />
 <img width="822" height="667" alt="WhatsApp Image 2026-11-15 at 2 18 04 PM" src="https://github.com/user-attachments/assets/4a7a0879-caf1-4e6d-a8ff-c99f6cb78bd8" />
