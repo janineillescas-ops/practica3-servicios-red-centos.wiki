@@ -19,8 +19,6 @@ sudo mv /home/jessenia/Documentos/logopag.png /var/www/html/logopag.png
 sudo nano /var/www/html/index.html
 ```
 
-(AQUÍ ARRASTRA TUS 3 CAPTURAS DE HTTP: 1) Instalación httpd inicio, 2) Instalación httpd fin, 3) nano /var/www/html/index.html)
-
 <img width="820" height="805" alt="WhatsApp Image 2026-11-15 at 4 57 20 PM" src="https://github.com/user-attachments/assets/7eaed6f8-fc21-4270-8b68-c162c7746232" />
 
 ## 03 Aseguramiento Seguridad SELinux/Firewall
@@ -34,13 +32,10 @@ sudo chown apache:apache /var/www/html/logopag.png
 sudo chmod 644 /var/www/html/logopag.png
 sudo restorecon -Rv /var/www/html/
 ```
-
-(AQUÍ ARRASTRA TU CAPTURA 4 DE HTTP: firewall-cmd, chmod 644 y restorecon -Rv /var/www/html/)
 <img width="823" height="400" alt="WhatsApp Image 2026-11-15 at 4 44 48 PM" src="https://github.com/user-attachments/assets/34d311fc-ef81-4861-b86f-c800f30746d3" />
 ## 04 Pruebas de Aceptación y Troubleshooting
 * **Validación web:** Acceso desde el navegador del equipo anfitrión Windows a `[http://192.168.0.125](http://192.168.0.125)`, visualizando la página personalizada con los nombres y el logotipo institucional.
 
-(AQUÍ ARRASTRA TU CAPTURA 5 DE HTTP: Navegador web cargando la página con "Janine Illescas, Jessenia Quinde" y el logo)
 <img width="917" height="917" alt="WhatsApp Image 2026-11-15 at 4 58 18 PM" src="https://github.com/user-attachments/assets/603d5e98-827e-4c20-9609-c0d04600eac5" />
 | Incidente / Problema Común | Causa Raíz | Solución Documentada |
 | :--- | :--- | :--- |
