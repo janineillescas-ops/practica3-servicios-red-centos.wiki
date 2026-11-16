@@ -24,7 +24,6 @@ sudo firewall-cmd --reload
 
 <img width="833" height="578" alt="WhatsApp Image 2026-11-15 at 2 06 29 PM" src="https://github.com/user-attachments/assets/a87b73fc-4fb5-4e24-bfb2-b36ebeff1c29" />
 <img width="1077" height="703" alt="WhatsApp Image 2026-11-15 at 2 05 15 PM" src="https://github.com/user-attachments/assets/c6649753-f9cc-4e52-8c2b-561030c9ad16" />
-(AQUÍ ARRASTRA TUS 2 CAPTURAS DE SSH)
 
 | Incidente / Problema Común | Causa Raíz | Solución Documentada |
 | :--- | :--- | :--- |
