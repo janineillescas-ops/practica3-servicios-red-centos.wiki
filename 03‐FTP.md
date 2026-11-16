@@ -28,8 +28,9 @@ sudo useradd -s /sbin/nologin ftp_estudiante
 sudo passwd ftp_estudiante
 ```
 
-<img width="822" height="773" alt="WhatsApp Image 2026-11-15 at 1 44 52 PM (1)" src="https://github.com/user-attachments/assets/fde32ba2-f55b-42c2-97a1-c179fbe8089d" />
-<img width="817" height="697" alt="WhatsApp Image 2026-11-15 at 1 44 52 PM" src="https://github.com/user-attachments/assets/aa7dc27e-8802-4dd3-9b1e-df3e3bc53bfb" />
+(AQUÍ ARRASTRA TUS 2 CAPTURAS DE FTP EN CENTOS: 1) dnf install vsftpd, 2) nano /etc/vsftpd/vsftpd.conf)
+<img width="822" height="773" alt="WhatsApp Image 2026-11-15 at 1 44 52 PM (1)" src="https://github.com/user-attachments/assets/6c300e2b-b530-4cc2-a874-f1508c45a2da" />
+<img width="817" height="697" alt="WhatsApp Image 2026-11-15 at 1 44 52 PM" src="https://github.com/user-attachments/assets/af2ff6b6-8b38-48db-bb0a-02b184c84a02" />
 ## 03 Aseguramiento Seguridad SELinux/Firewall
 ```bash
 # Regla de cortafuegos para FTP
@@ -39,22 +40,18 @@ sudo firewall-cmd --reload
 # Política SELinux para permitir acceso de lectura/escritura en directorios locales
 sudo setsebool -P ftpd_full_access on
 ```
-<img width="721" height="310" alt="WhatsApp Image 2026-11-15 at 1 46 56 PM" src="https://github.com/user-attachments/assets/18abde3b-9b59-4957-a46e-2439144ab4d7" />
 
-
+(AQUÍ ARRASTRA TU CAPTURA 3 DE FTP: firewall-cmd, setsebool y useradd ftp_estudiante)
+<img width="721" height="310" alt="WhatsApp Image 2026-11-15 at 1 46 56 PM" src="https://github.com/user-attachments/assets/15544b80-3fb9-4206-b18c-de2e3d1d143d" />
 ## 04 Pruebas de Aceptación y Troubleshooting
 ### Conexión mediante MobaXterm
 * **Validación de transferencia:** Se estableció sesión FTP en modo pasivo desde MobaXterm (`192.168.0.125:21`) con `ftp_estudiante`, confirmando el acceso (`227 Entering Passive Mode`) y transferencia de archivos.
 * **Validación de bloqueo de consola:** Al intentar iniciar sesión por terminal con `ftp_estudiante`, el sistema denegó el acceso (`This account is currently not available`).
 
-<img width="1131" height="737" alt="WhatsApp Image 2026-11-15 at 1 59 02 PM" src="https://github.com/user-attachments/assets/d21480f2-65a9-4450-998d-6db94371098e" />
-<img width="880" height="865" alt="WhatsApp Image 2026-11-15 at 1 59 42 PM" src="https://github.com/user-attachments/assets/9cc91296-6331-46bc-8f00-00a217679225" />
-<img width="822" height="667" alt="WhatsApp Image 2026-11-15 at 2 18 04 PM" src="https://github.com/user-attachments/assets/4a7a0879-caf1-4e6d-a8ff-c99f6cb78bd8" />
-<img width="797" height="631" alt="WhatsApp Image 2026-11-15 at 2 21 54 PM" src="https://github.com/user-attachments/assets/9b9330c9-6706-41a7-a3b8-fd24a7f71951" />
+(AQUÍ ARRASTRA TUS 2 CAPTURAS DE MOBAXTERM FTP: 4) Configuración sesión FTP, 5) Conexión FTP exitosa en modo pasivo)
+
 | Incidente / Problema Común | Causa Raíz | Solución Documentada |
 | :--- | :--- | :--- |
 | `500 OOPS: vsftpd: refusing to run with writable root inside chroot()` | Protección de `vsftpd` ante directorios raíz enjaulados con permisos de escritura. | Incluir `allow_writeable_chroot=YES` en `/etc/vsftpd/vsftpd.conf` y reiniciar `vsftpd`. |
 | Denegación al listar o subir archivos tras autenticar. | Restricción del booleano de SELinux para el demonio `ftpd_t`. | Ejecutar `sudo setsebool -P ftpd_full_access on`. |
-
-
 
