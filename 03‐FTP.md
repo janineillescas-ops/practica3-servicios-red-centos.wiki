@@ -40,7 +40,8 @@ sudo firewall-cmd --reload
 sudo setsebool -P ftpd_full_access on
 ```
 
-<img width="721" height="310" alt="WhatsApp Image 2026-11-15 at 1 46 56 PM" src="https://github.com/user-attachments/assets/f24155d0-d410-493e-8c77-749eacc7109e" />
+<img width="721" height="310" alt="WhatsApp Image 2026-11-15 at 1 46 56 PM" src="https://github.com/user-attachments/assets/18abde3b-9b59-4957-a46e-2439144ab4d7" />
+
 
 ## 04 Pruebas de Aceptación y Troubleshooting
 ### Conexión mediante MobaXterm
