@@ -23,6 +23,9 @@ sudo firewall-cmd --reload
 * **Caso de Prueba (QA):** Intento de acceso por SSH desde MobaXterm con `ftp_estudiante` hacia `192.168.0.125:22`, resultando en rechazo inmediato (`This account is currently not available`).
 
 <img width="833" height="578" alt="WhatsApp Image 2026-11-15 at 2 06 29 PM" src="https://github.com/user-attachments/assets/a87b73fc-4fb5-4e24-bfb2-b36ebeff1c29" />
+
+Rechazo del login SSH para ftp_estudiante por tener shell /sbin/nologin
+
 <img width="1077" height="703" alt="WhatsApp Image 2026-11-15 at 2 05 15 PM" src="https://github.com/user-attachments/assets/c6649753-f9cc-4e52-8c2b-561030c9ad16" />
 
 | Incidente / Problema Común | Causa Raíz | Solución Documentada |
