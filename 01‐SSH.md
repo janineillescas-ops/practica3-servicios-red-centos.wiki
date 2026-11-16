@@ -28,6 +28,8 @@ Rechazo del login SSH para ftp_estudiante por tener shell /sbin/nologin
 
 <img width="1077" height="703" alt="WhatsApp Image 2026-11-15 at 2 05 15 PM" src="https://github.com/user-attachments/assets/c6649753-f9cc-4e52-8c2b-561030c9ad16" />
 
+Sesión SSH configurada hacia 192.168.0.125, puerto 22, con el usuario ftp_estudiante
+
 | Incidente / Problema Común | Causa Raíz | Solución Documentada |
 | :--- | :--- | :--- |
 | Sin conectividad SSH entre Windows y la VM CentOS. | Adaptador de red en VirtualBox configurado como NAT en vez de Puente (Bridge) o puerto 22 cerrado. | Configurar red en modo **Bridge** en VirtualBox y permitir `--add-service=ssh` en `firewalld`. |
