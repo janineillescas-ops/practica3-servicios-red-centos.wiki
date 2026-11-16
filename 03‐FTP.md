@@ -43,6 +43,7 @@ sudo setsebool -P ftpd_full_access on
 
 
 <img width="721" height="310" alt="WhatsApp Image 2026-11-15 at 1 46 56 PM" src="https://github.com/user-attachments/assets/14106278-53f1-4294-9ecf-c2131bcc15dd" />
+
 ## 04 Pruebas de Aceptación y Troubleshooting
 ### Conexión mediante MobaXterm
 * **Validación de transferencia:** Se estableció sesión FTP en modo pasivo desde MobaXterm (`192.168.0.125:21`) con `ftp_estudiante`, confirmando el acceso (`227 Entering Passive Mode`) y transferencia de archivos.
