@@ -1,3 +1,4 @@
+
 # Implementación 1 - Servidor FTP con Usuario Restringido (Sin Shell)
 
 ## 01 Arquitectura y Requisitos
@@ -49,7 +50,9 @@ sudo setsebool -P ftpd_full_access on
 * **Validación de bloqueo de consola:** Al intentar iniciar sesión por terminal con `ftp_estudiante`, el sistema denegó el acceso (`This account is currently not available`).
 
 (AQUÍ ARRASTRA TUS 2 CAPTURAS DE MOBAXTERM FTP: 4) Configuración sesión FTP, 5) Conexión FTP exitosa en modo pasivo)
-
+<img width="1131" height="737" alt="WhatsApp Image 2026-11-15 at 1 59 02 PM" src="https://github.com/user-attachments/assets/410d1b37-e21c-49ec-8729-14aab08eca37" />
+<img width="880" height="865" alt="WhatsApp Image 2026-11-15 at 1 59 42 PM" src="https://github.com/user-attachments/assets/ca84a6f4-8c49-4f97-a60c-df0715e1ee63" />
+<img width="822" height="667" alt="WhatsApp Image 2026-11-15 at 2 18 04 PM" src="https://github.com/user-attachments/assets/368d266f-a47b-4f22-a2af-33a5b437c6dc" />
 | Incidente / Problema Común | Causa Raíz | Solución Documentada |
 | :--- | :--- | :--- |
 | `500 OOPS: vsftpd: refusing to run with writable root inside chroot()` | Protección de `vsftpd` ante directorios raíz enjaulados con permisos de escritura. | Incluir `allow_writeable_chroot=YES` en `/etc/vsftpd/vsftpd.conf` y reiniciar `vsftpd`. |
