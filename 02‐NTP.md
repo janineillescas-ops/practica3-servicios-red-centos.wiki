@@ -20,10 +20,11 @@ local stratum 10
 sudo systemctl restart chronyd
 ```
 
-(AQUÍ ARRASTRA TUS 3 CAPTURAS DE CENTOS NTP: 1) dnf install chrony, 2) nano /etc/chrony.conf, 3) systemctl restart chronyd e ip a)
+
 <img width="813" height="520" alt="WhatsApp Image 2026-11-15 at 5 08 32 PM" src="https://github.com/user-attachments/assets/49f4f06f-14c3-4485-82ff-7693fb966aa2" />
 <img width="673" height="140" alt="WhatsApp Image 2026-11-15 at 5 09 26 PM" src="https://github.com/user-attachments/assets/9aa2b022-8b98-4118-b6b9-efdea9a41f52" />
 <img width="811" height="767" alt="WhatsApp Image 2026-11-15 at 5 12 28 PM" src="https://github.com/user-attachments/assets/d79fc805-69b5-4dc7-8aaf-08b55cce21c5" />
+
 ## 03 Aseguramiento Seguridad SELinux/Firewall
 ```bash
 # Permitir consultas NTP (UDP 123) en Firewalld
@@ -44,7 +45,7 @@ w32tm /query /status
 ```
 3. Se verificó `Origen: 192.168.0.125` y la corrección automática del reloj de Windows (`17:19` — `15/11/2026`).
 
-(AQUÍ ARRASTRA TUS 3 CAPTURAS DE WINDOWS NTP: 4) Fecha y hora alterada 14:03, 5) Ventana Ejecutar cmd, 6) CMD con w32tm /query /status y reloj corregido)
+
 <img width="1600" height="671" alt="WhatsApp Image 2026-11-15 at 5 24 17 PM" src="https://github.com/user-attachments/assets/095851a1-a39a-478c-9ef7-64490aa1ac2e" />
 <img width="447" height="245" alt="WhatsApp Image 2026-11-15 at 5 50 14 PM" src="https://github.com/user-attachments/assets/28b0e5f7-871f-4f40-ab11-6f609d2b2efe" />
 <img width="1423" height="536" alt="WhatsApp Image 2026-11-15 at 5 50 15 PM" src="https://github.com/user-attachments/assets/5d09d681-3649-4e33-80f0-2884f81ea9a1" />
